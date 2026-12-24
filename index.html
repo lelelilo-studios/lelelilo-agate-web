@@ -1,3 +1,69 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Lelelilo Agate</title>
-<style>html,body{height:100%;margin:0}body{display:grid;place-content:center;gap:12px;text-align:center;background:#14110e;color:#efe6d6;font:18px system-ui,sans-serif}p{margin:0;opacity:.7}</style></head>
-<body><h1>Lelelilo Agate</h1><p>The way out is not left or right. It is deeper in.</p><p>Still being sewn. Coming soon.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#17100f">
+<meta name="description" content="Lelelilo Agate: The way out is not left or right. It is deeper in.">
+<meta name="author" content="lelelilo.com">
+<title>Lelelilo Agate</title>
+<meta name="game-orientation" content="portrait">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Agate">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root { --stone: #17100f; --cream: #f6e6c9; --gold: #e2ab58; --faint: #b19b83; }
+html, body { margin: 0; height: 100%; background: var(--stone); color: var(--cream); overflow: hidden; overscroll-behavior: none; }
+body { font: 500 16px ui-serif, Georgia, 'Times New Roman', serif; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+canvas#lelelilo { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; touch-action: none; outline: none; }
+#safe { position: fixed; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; box-sizing: border-box;
+padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+background: var(--stone); text-align: center; transition: opacity .5s ease; z-index: 2; }
+.screen.gone { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s; }
+.screen.hidden { display: none; }
+h1 { margin: 0; font-size: clamp(22px, 6vw, 30px); font-weight: 500; letter-spacing: .06em; }
+p { margin: 0; max-width: 32em; line-height: 1.5; color: var(--faint); }
+#rings { --k: 0; position: relative; width: min(220px, 54vw); aspect-ratio: 1.12; border-radius: 47% 53% 51% 49% / 52% 48% 54% 46%;
+background: radial-gradient(ellipse at 50% 50%, #ffe2a0 0 7%, #2b1a2c 8% 15%, #f3dcb8 16% 18%, #d9691f 19% 27%, #f0c999 28% 29%, #a9330f 30% 38%, #f3dcb8 39% 41%, #df8427 42% 52%, #7c220c 53% 56%, #efcb9c 57% 60%, #c4561b 61% 70%);
+-webkit-mask: radial-gradient(ellipse at 50% 50%, #000 calc(var(--k) * 71%), transparent calc(var(--k) * 71% + 1.5%)); mask: radial-gradient(ellipse at 50% 50%, #000 calc(var(--k) * 71%), transparent calc(var(--k) * 71% + 1.5%)); }
+.links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 30em; }
+.links a { color: var(--cream); text-decoration: none; padding: 14px 18px; border-radius: 999px; border: 1.5px solid var(--gold); }
+.err { font: 500 13px ui-monospace, monospace; color: #ffb09a; white-space: pre-wrap; max-width: min(90vw, 900px); max-height: 40vh; overflow: auto; text-align: left; user-select: text; -webkit-user-select: text; }
+#fullscreen-note { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 3; padding: 12px 18px;
+border-radius: 999px; background: rgb(0 0 0 / .72); color: #fff; font-size: 14px; white-space: nowrap; }
+.studio { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); padding: 14px 16px; font-size: 14px; letter-spacing: .08em; color: var(--faint); text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .screen, .screen.gone { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="lelelilo" tabindex="0" aria-label="Lelelilo Agate"></canvas>
+<div id="safe"></div>
+<div class="screen" id="loading" role="status" aria-label="Loading">
+<div id="rings"></div>
+<a class="studio" href="https://lelelilo.com/?ref=lelelilo-agate" target="_blank" rel="noopener">lelelilo.com</a>
+</div>
+<div class="screen hidden" id="unsupported">
+<h1>This browser can't open the stone</h1>
+<p>Lelelilo Agate needs WebGPU. It plays in Chrome on Android 12 and later, and in Safari 26 and later on iPhone.</p>
+<div class="links">
+<a href="https://www.google.com/chrome/" rel="noopener">Chrome</a>
+<a href="https://www.apple.com/safari/" rel="noopener">Safari</a>
+</div>
+<p id="why" style="font-size:13px"></p>
+</div>
+<div class="screen hidden" id="failed">
+<h1>The game could not start</h1>
+<p>Something went wrong. Starting it again usually helps.</p>
+<div class="links"><a href="." id="again">Try again</a></div>
+<div class="err" id="errtext"></div>
+</div>
+<script type="module" src="mobile.js?v=2005d40"></script>
+<script>window.__lelelilo_build = '2005d40';</script>
+<script type="module" src="game.js?v=2005d40"></script>
+</body>
+</html>
