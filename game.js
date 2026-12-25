@@ -81,7 +81,7 @@ const why = await hasWebGPU();
 if (why) { $('why').textContent = why; show('unsupported'); return; }
 try {
 const [module, wasm, files, synth] = await Promise.all([
-import(`./pkg/agate.js?v=${BUILD}`), fetched('pkg/agate_bg.wasm', 593290), fetched('game.pak', 1012385), fetched('sound.wasm', 79481),
+import(`./pkg/agate.js?v=${BUILD}`), fetched('pkg/agate_bg.wasm', 613427), fetched('game.pak', 1012385), fetched('sound.wasm', 81281),
 ]);
 sound.bytes = synth;
 await module.default({ module_or_path: wasm });
